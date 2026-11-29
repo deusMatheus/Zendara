@@ -157,7 +157,8 @@ pages = [
     st.Page('interface/create_sheets.py', title='Criador de Fichas'),
     st.Page('interface/view_sheets.py', title='Visualizador de Fichas'),
     st.Page('interface/register_ability.py', title='Registrar Conhecimento'),
-    st.Page('interface/register_item.py', title='Registrar Equipamento')
+    st.Page('interface/register_item.py', title='Registrar Equipamento'),
+    st.Page('interface/backup.py', title='Backup')
     ]
 
 pg = st.navigation(pages)
