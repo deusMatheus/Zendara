@@ -4,6 +4,8 @@ from classes.db_manager import db_manager as db
 
 st.session_state['register_item'] = False
 st.session_state['edit_item'] = False
+st.session_state['register_interaction'] = False
+st.session_state['edit_interaction'] = False
 
 def registerAbility(abilityName, abilityDesc, abilityCateg, characterName):
     st.session_state['register_form'] = True

@@ -6,6 +6,8 @@ st.session_state['register_ability'] = False
 st.session_state['edit_ability'] = False
 st.session_state['register_item'] = False
 st.session_state['edit_item'] = False
+st.session_state['register_interaction'] = False
+st.session_state['edit_interaction'] = False
 st.session_state['selected_character'] = False
 st.session_state['character_index'] = None
 

@@ -5,6 +5,8 @@ st.session_state['register_ability'] = False
 st.session_state['edit_ability'] = False
 st.session_state['register_item'] = False
 st.session_state['edit_item'] = False
+st.session_state['register_interaction'] = False
+st.session_state['edit_interaction'] = False
 
 st.image(st.session_state['image_path'],width=500)
 

@@ -69,6 +69,7 @@ class db_manager:
         self.cursor.execute('DROP TABLE abilities')
         self.cursor.execute('DROP TABLE equipement')
         self.cursor.execute('DROP TABLE conditions')
+        self.cursor.execute('DROP TABLE interactions')                
         self.connection.commit()
 
     def create_all_tables(self):
@@ -78,6 +79,7 @@ class db_manager:
         self.create_table('abilities','(character_id, ability_category_id, ability_name, ability_description)')
         self.create_table('equipement','(character_id, equip_category, equip_name, equip_description)')
         self.create_table('conditions','(condition_name, condition_description)')
+        self.create_table('interactions','(character_id, title, description)')
         self.import_conditions()
 
     def select_values(self, columns_string, table_name):
@@ -132,6 +134,18 @@ class db_manager:
 
         return list_of_abilities_formatted
 
+    def list_interactions_by_character(self, characterName):
+        character_id = self.get_character_id_by_name(characterName)
+        list_of_abilities_unformated = self.cursor.execute(f'SELECT title, description FROM interactions WHERE character_id = "{character_id}"').fetchall()
+        list_of_interactions_formated = []
+        for interaction in list_of_abilities_unformated:
+            interaction_dict = {
+                'titulo': interaction[0],
+                'desc': interaction[1]
+            }
+            list_of_interactions_formated.append(interaction_dict)
+        return list_of_interactions_formated
+
     def list_items_by_character (self, characterName):
         character_id = self.get_character_id_by_name(characterName)
         list_of_items_unformatted = self.cursor.execute(f'SELECT equip_category, equip_name, equip_description FROM equipement WHERE character_id = "{character_id}"').fetchall()
@@ -171,6 +185,9 @@ class db_manager:
     def get_item_id_by_name_and_charid (self, itemName, characterId):
         return self.cursor.execute(f'SELECT rowid FROM equipement WHERE character_id = "{characterId}" and equip_name = "{itemName}"').fetchall()[0][0]
 
+    def get_interaction_id_by_title_and_charid(self, oldInteractionName, character_id):
+        return self.cursor.execute(f'SELECT rowid FROM interactions WHERE character_id = "{character_id}" and title = "{oldInteractionName}"').fetchall()[0][0]
+
     def get_ability_id_by_name_and_charid(self, abilityName, characterId):
         return self.cursor.execute(f'SELECT rowid FROM abilities WHERE character_id = "{characterId}" and ability_name = "{abilityName}"').fetchall()[0][0]
 
@@ -188,6 +205,13 @@ class db_manager:
         character_id = self.get_character_id_by_name(characterName)
         item_id = self.get_item_id_by_name_and_charid(oldItemName, character_id)
         self.cursor.execute(f'UPDATE equipement SET equip_category = "{newItemCateg}", equip_name = "{newItemName}", equip_description = "{newItemDesc}" WHERE rowid = {item_id}')
+        self.connection.commit()
+        self.connection.close()
+
+    def update_Interaction(self, oldInteractionName, newInteractionName, newInteractionDesc, characterName):
+        character_id = self.get_character_id_by_name(characterName)
+        interaction_id = self.get_interaction_id_by_title_and_charid(oldInteractionName, character_id)
+        self.cursor.execute(f'UPDATE interactions SET title = "{newInteractionName}", description = "{newInteractionDesc}" WHERE rowid = {interaction_id}')
         self.connection.commit()
         self.connection.close()
 
@@ -215,6 +239,10 @@ class db_manager:
         character_id = self.get_character_id_by_name(characterName)
         ability_category_id = self.get_ability_category_id_by_name(abilityCateg)
         self.insert_values('abilities',[f'("{character_id}","{ability_category_id}","{abilityName}","{abilityDesc}")'])
+
+    def createInteraction (self, interactionTitle, interactionDesc, characterName):
+        character_id = self.get_character_id_by_name(characterName)
+        self.insert_values('interactions',[f'("{character_id}","{interactionTitle}","{interactionDesc}")'])
 
     def create_item(self, itemName, itemDesc, itemCateg, characterName):
         character_id = self.get_character_id_by_name(characterName)

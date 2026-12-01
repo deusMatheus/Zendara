@@ -115,6 +115,9 @@ if 'register_item' not in st.session_state:
 if 'edit_item' not in st.session_state:
     st.session_state['edit_item'] = False
 
+if 'register_interaction' not in st.session_state:
+    st.session_state['register_internaction'] = False
+
 if 'disabled_button' not in st.session_state:
     st.session_state['disabled_button'] = True
 
@@ -158,6 +161,7 @@ pages = [
     st.Page('interface/view_sheets.py', title='Visualizador de Fichas'),
     st.Page('interface/register_ability.py', title='Registrar Conhecimento'),
     st.Page('interface/register_item.py', title='Registrar Equipamento'),
+    st.Page('interface/register_interaction.py', title='Registrar Interação Social'),
     st.Page('interface/backup.py', title='Backup')
     ]
 

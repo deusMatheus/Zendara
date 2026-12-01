@@ -4,6 +4,8 @@ from classes.db_manager import db_manager as db
 
 st.session_state['register_ability'] = False
 st.session_state['edit_ability'] = False
+st.session_state['register_interaction'] = False
+st.session_state['edit_interaction'] = False
 
 items_categories = st.session_state['items_categories']
 

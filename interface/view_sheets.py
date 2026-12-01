@@ -3,6 +3,7 @@ from math import floor
 import streamlit as st
 #import tailwind as tw
 from classes.db_manager import db_manager as db
+import datetime
 
 #input_number_pixels = 135
 
@@ -20,6 +21,32 @@ st.session_state['register_ability'] = False
 st.session_state['edit_ability'] = False
 st.session_state['register_item'] = False
 st.session_state['edit_item'] = False
+st.session_state['register_interaction'] = False
+st.session_state['edit_interaction'] = False
+
+@st.dialog('Confirmar exclusão')
+def confirm_delete(character_name):
+    st.write(f'Confirma a exclusão de {character_name}?')
+    col1, col2 = st.columns(2)
+
+    with col1:
+        if st.button("Confirmar", type="primary"):
+            st.session_state.confirmed = True
+            try:
+                db().disable_character(st.session_state['character_name'],str(datetime.datetime.now())[:19])
+                st.write('Aguarde...')
+                st.toast('Aguarde...')
+                st.toast('Aguarde...')
+            except:
+                st.toast('Algo de errado aconteceu.')
+            sleep(3)
+            st.switch_page('interface/public_page.py')
+
+
+    with col2:
+        if st.button("Cancelar"):
+            st.session_state.confirmed = False
+            st.rerun()
 
 #def registerAbility():
 #    abilityName = st.session_state['ability_name']
@@ -252,6 +279,39 @@ else:
                         elif list_of_tabs[i] != ability['categoria'] and not ability['categoria']:
                             st.write('Não há Conhecimento cadastrado nesta categoria.')
 
+        st.title('Interações sociais')
+
+        interactions_by_character = db().list_interactions_by_character(characters_list[character_index][0])
+        interactions_buttons_columns = st.columns(2)
+        interactions_buttons_columns[0].button('Cadastrar nova Interação',key='register_interaction_button')
+        interactions_buttons_columns[1].button('Editar Interação',key='edit_interaction_button')
+#        interactions_buttons_columns[1].button('Editar Conhecimento',key='edit_interaction_button',disabled=(not st.session_state['interactions_by_character_flag'])) - Modificar depois para desabilitar caso não tenha nenhuma interação no db
+        if(interactions_by_character):
+            for interaction in interactions_by_character:
+                st.subheader(interaction['titulo'])
+                st.write(interaction['desc'])
+                st.divider()
+        else:
+            st.write('Não há interações sociais registradas para este personagem.')
+
+        if(st.session_state['register_interaction_button']):
+            st.session_state['register_interaction'] = True
+            st.session_state['edit_interaction'] = False
+            st.switch_page('interface/register_interaction.py')
+
+        if(st.session_state['edit_interaction_button']):
+            st.session_state['register_interaction'] = False
+            st.session_state['edit_interaction'] = True
+            st.session_state['interactions_by_character'] = interactions_by_character
+            st.switch_page('interface/register_interaction.py')
+
+#        st.divider()
+        delete_character = st.button('EXCLUIR PERSONAGEM')
+        if(delete_character):
+            confirm_delete(st.session_state['character_name'])
+#            st.warning(f'Esta ação excluirá {st.session_state['character_name']} permanentemente. Tem certeza desta ação?')
+#            sure_button = st.button(f'EXCLUIR {st.session_state['character_name']}')
+#            if(sure_button):
 
     else:
         st.write('Ocorreu um problema, contate o administrador do sistema')
