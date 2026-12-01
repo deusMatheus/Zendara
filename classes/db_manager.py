@@ -1,6 +1,7 @@
 import sqlite3
 import pandas as pd
 import os
+import datetime
 
 class db_manager:
 
@@ -9,7 +10,8 @@ class db_manager:
         self.app_dir = '.zendara'
         self.full_app_dir = os.path.join(self.home_dir, self.app_dir)
         self.database_name = 'db.db'
-        self.full_database_path = os.path.join(self.full_app_dir, self.database_name)
+#        self.full_database_path = os.path.join(self.full_app_dir, self.database_name) # Este pega o arquivo db.db em /home/.zendara
+        self.full_database_path = os.path.join('./data/', self.database_name) # Este pega o arquivo do projeto em /data/
         if (not self.test_app_dir()):
             self.create_app_dir()
 #            self.create_database()
@@ -71,7 +73,7 @@ class db_manager:
 
     def create_all_tables(self):
         self.create_table('users','(username, password, name, privilege)')
-        self.create_table('character_sheets','(character_name, character_species, character_job, character_xp, max_hp, current_hp, strength_score, agility_score, logic_score, spirituality_score, movement_speed, defense_score, list_of_conditions)')
+        self.create_table('character_sheets','(character_name, character_species, character_job, character_xp, max_hp, current_hp, strength_score, agility_score, logic_score, spirituality_score, movement_speed, defense_score, list_of_conditions, disabled_at)')
         self.create_table('abilities_categories',('(character_id, category_name)'))
         self.create_table('abilities','(character_id, ability_category_id, ability_name, ability_description)')
         self.create_table('equipement','(character_id, equip_category, equip_name, equip_description)')
@@ -80,6 +82,10 @@ class db_manager:
 
     def select_values(self, columns_string, table_name):
         return self.cursor.execute(f'SELECT {columns_string} FROM {table_name}').fetchall()
+
+    def select_valid_characters(self):
+        return self.cursor.execute(f'SELECT * FROM character_sheets WHERE disabled_at = "never"').fetchall()
+    
 
     def select_values_where(self, columns_string, column_where, table_name, value_where):
         return self.cursor.execute(f'SELECT {columns_string} FROM {table_name} WHERE {column_where} = {value_where};').fetchall()
@@ -194,7 +200,7 @@ class db_manager:
         self.connection.close()
 
     def create_character (self, characterName, characterSpecies, characterJob, maxHP, strengthScore, agilityScore, logicScore, spiritualityScore, movementSpeed):
-        self.insert_values('character_sheets',[f'("{characterName}","{characterSpecies}","{characterJob}", "0", "{maxHP}", "{maxHP}", "{strengthScore}","{agilityScore}","{logicScore}","{spiritualityScore}","{movementSpeed}","0","none")'])
+        self.insert_values('character_sheets',[f'("{characterName}","{characterSpecies}","{characterJob}", "0", "{maxHP}", "{maxHP}", "{strengthScore}","{agilityScore}","{logicScore}","{spiritualityScore}","{movementSpeed}","0","none","never")'])
         character_id = self.get_character_id_by_name(characterName)
         list_of_categories = ["Vocação","Espécie","Encantamento","Habilidade","Magia","Perspicácia"]
         for category in list_of_categories:
@@ -228,6 +234,12 @@ class db_manager:
 #            print(f"{df['Nome'][i]}")
 #            print(f"{df['Descrição'][i]}")
 
+    def disable_character(self, characterName, deactivationDate):
+        character_id = self.get_character_id_by_name(characterName)
+        self.cursor.execute(f'UPDATE character_sheets SET disabled_at = "{deactivationDate}" WHERE rowid = {character_id}')
+        self.connection.commit()
+        self.connection.close()
+
 # -------------------------------
 #db_manager().reset_all()
 #db_manager().create_character('Bob','Ave','Químico','20','0','0','5','1','20')
@@ -240,3 +252,6 @@ class db_manager:
 #db_manager().import_conditions()
 #db_manager().import_conditions()
 #db_manager().reset_all()
+
+#print(str(datetime.datetime.now())[:19])
+#db_manager().disable_character('99999999',str(datetime.datetime.now())[:19])

@@ -7,7 +7,8 @@ from classes.db_manager import db_manager as db
 #input_number_pixels = 135
 
 if 'characters_list' in st.session_state:
-    st.session_state['characters_list'] = db().select_values("*",'character_sheets')
+#    st.session_state['characters_list'] = db().select_values("*",'character_sheets')
+    st.session_state['characters_list'] = db().select_valid_characters()
 
 if 'register_form' not in st.session_state:
     st.session_state['register_form'] = False
@@ -51,7 +52,8 @@ characters_list = st.session_state['characters_list']
 #print(characters_list)
 character_names = []
 for character in characters_list:
-    character_names.append(character[0])
+    if(character[13] == 'never'):
+        character_names.append(character[0])
 
 if not characters_list:
     st.write('Não há personagens cadastrados.')
@@ -69,7 +71,7 @@ else:
         character_index = st.session_state['character_index']
 
         st.title(characters_list[character_index][0])
-
+#        print(characters_list[character_index][13]) - Para pegar que o disable_at está na posição 13
         list_of_columns_job_species = st.columns(2)
         list_of_columns_job_species[0].subheader(f'{list_of_properties[1]}: {characters_list[character_index][1]}')
         list_of_columns_job_species[1].subheader(f'{list_of_properties[2]}: {characters_list[character_index][2]}')
