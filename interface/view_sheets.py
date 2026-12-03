@@ -293,6 +293,7 @@ else:
                 st.divider()
         else:
             st.write('Não há interações sociais registradas para este personagem.')
+            st.divider()
 
         if(st.session_state['register_interaction_button']):
             st.session_state['register_interaction'] = True

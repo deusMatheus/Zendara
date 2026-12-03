@@ -22,7 +22,38 @@ class db_manager:
             self.connection = sqlite3.connect(self.full_database_path)
             self.cursor = self.connection.cursor()                        
 
+#    def executescript_function_test (self):        -       Testar em outro momento futuro
+#        with open ('dump.sql', 'w') as f:
+#            for line in self.connection.iterdump():
+#                f.write(line)
+#                
+#        self.cursor.execute(f'cat dump.sql | sqlite3 my_database.db')
+#        print(self.connection)
+#        print(f)
+#        self.connection.close()
 ## TESTAR ISSO AQUI NA VERSÃO PARA WINDOWS! 
+
+#################################
+#           TESTE FUNÇÃO BACKUP
+#           https://docs.python.org/pt-br/3.8/library/sqlite3.html
+    def backup_function_test_progress(self,status,remaining,total): # 
+        print(f'{status} - Copied {total-remaining} of {total} pages...')
+
+    def backup_function_test(self):
+#       self.connection = sqlite3.connect('existing_db.db')
+        bck = sqlite3.connect('backup.db')
+        with bck:
+            self.connection.backup(bck,pages=1,progress=self.backup_function_test_progress)
+        bck.close()
+        self.connection.close()
+#################################
+
+    def copy_import_file_into_db(self,importFile):
+        copy = sqlite3.connect(importFile)
+        with self.connection:
+            copy.backup(self.connection,pages=1,progress=self.backup_function_test_progress)
+        self.connection.close()
+        copy.close()
 
     def test_app_dir(self):
         if os.path.exists(self.full_app_dir):
@@ -279,7 +310,17 @@ class db_manager:
 
 #db_manager().import_conditions()
 #db_manager().import_conditions()
-#db_manager().reset_all()
 
 #print(str(datetime.datetime.now())[:19])
 #db_manager().disable_character('99999999',str(datetime.datetime.now())[:19])
+
+#db_manager().backup_function_test()
+#db_manager().copy_import_file_into_db('backup.db')
+
+#db_manager().reset_all()
+
+
+
+#################################
+##### Testar do front-end com essa função
+# db_manager().copy_import_file_into_db('backup.db')

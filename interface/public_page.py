@@ -8,7 +8,7 @@ st.session_state['edit_item'] = False
 st.session_state['register_interaction'] = False
 st.session_state['edit_interaction'] = False
 
-st.image(st.session_state['image_path'],width=500)
+st.image(st.session_state['image_path'],width=650)
 
 #st.title(f"Fichas de Zendara {st.session_state['version']}")
 st.write('O que deseja?')

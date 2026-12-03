@@ -86,13 +86,13 @@ st.set_page_config(layout="centered", initial_sidebar_state="collapsed")
 #    css = file.read()
 #st.markdown(f'<style>{css}</style>', unsafe_allow_html=True)
 
-st.session_state['version'] = 'V 0.5.0'
+st.session_state['version'] = 'V 0.6.0'
 
 if 'image_path' not in st.session_state:
-    st.session_state['image_path'] = './data/logo_zendara_transp.png'
+    st.session_state['image_path'] = './data/logo_zendara_transp_white_border.png'
 
 if 'characters_list' not in st.session_state:
-    st.session_state['characters_list'] = db().select_values("*",'character_sheets')
+    st.session_state['characters_list'] = db().select_valid_characters()
 
 if 'abilities_categories_list' not in st.session_state:
     st.session_state['abilities_categories_list'] = db().select_values("*",'abilities_categories')
