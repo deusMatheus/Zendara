@@ -72,7 +72,7 @@
 #equipamentos do conjunto de militar - arco e adaga como arma
 #habilidades - camuflagem, fluxo de adrenalina, sexto olho Ego
 #Magias - Fechar ferimentos
-
+# a
 import streamlit as st
 #import tailwind as tw
 from classes.db_manager import db_manager as db
