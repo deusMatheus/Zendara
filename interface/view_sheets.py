@@ -179,7 +179,10 @@ else:
 #        skill_categories = characters_list[character_index][-1].split(",")
 
         with st.container(border=True):
+            st.subheader('Alcance')
+            st.write('Aqui a ideia é colocar o alcance e na sequência as demais condições com um subtítulo diferente')
             list_of_columns_conditions = st.columns(4)
+            
             for i in range(4):
                 list_of_columns_conditions[i].checkbox(f'{st.session_state['conditions'][i]['nome']}',help=st.session_state['conditions'][i]['desc'])
             for i in range(4):
