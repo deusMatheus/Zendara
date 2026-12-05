@@ -10,6 +10,7 @@ class db_manager:
 #        self.app_dir = '.zendara'
 #        self.full_app_dir = os.path.join(self.home_dir, self.app_dir)
         self.database_name = 'db.db'
+        self.full_app_dir = os.path.join('./data/', self.database_name)
 #        self.full_database_path = os.path.join(self.full_app_dir, self.database_name) # Este pega o arquivo db.db em /home/.zendara
         self.full_database_path = os.path.join('./data/', self.database_name) # Este pega o arquivo do projeto em /data/
         if (not self.test_app_dir()):
